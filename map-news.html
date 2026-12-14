@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="지도 기반 뉴스 프로젝트 MapNews 상세 페이지">
+
+  <title>지도 기반 뉴스 프로젝트 | Portfolio</title>
+
+  <!-- 기존 폰트 설정 유지 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- 기존 포트폴리오 스타일 -->
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /*
+      실행 명령어가 화면 밖으로 벗어나지 않도록
+      이 페이지에 필요한 스타일만 추가했습니다.
+    */
+    .detail-content pre {
+      max-width: 100%;
+      padding: 16px;
+      overflow-x: auto;
+      border-radius: 8px;
+      background-color: #f3f5f8;
+      color: #222;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .detail-content code {
+      font-family: Consolas, "Courier New", monospace;
+      overflow-wrap: anywhere;
+    }
+
+    .detail-content pre code {
+      overflow-wrap: normal;
+    }
+
+    .detail-content h3 {
+      margin-top: 24px;
+    }
+
+    .detail-content li {
+      margin-bottom: 8px;
+    }
+
+    /* 하위 목록의 번호를 1), 2) 형태로 표시 */
+    .detail-content ol ol > li::marker {
+      content: counter(list-item) ") ";
+    }
+
+    .detail-content .detail-note {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-left: 4px solid #4b7bec;
+      background-color: #f3f7ff;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- 상단 메뉴 -->
+  <header class="site-header">
+    <nav class="nav container" aria-label="페이지 이동">
+      <a class="brand" href="index.html">
+        PORTFOLIO<span>.</span>
+      </a>
+
+      <a class="back-top" href="index.html#projects">
+        ← 프로젝트 목록
+      </a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 프로젝트 상단 소개 -->
+    <section class="container detail-hero">
+      <p class="eyebrow">PROJECT DETAIL · DATA &amp; DEVELOPMENT</p>
+
+      <h1>지도 기반 뉴스 프로젝트</h1>
+
+      <p class="detail-lead">
+        뉴스 데이터를 수집하고 지역 정보를 추출해 지도 위에 사건과
+        이슈를 표시하는 프로젝트입니다. 뉴스 정보를 지역과 연결해
+        한눈에 살펴볼 수 있도록 하는 것을 목표로 합니다.
+      </p>
+
+      <div class="tags">
+        <span>Python</span>
+        <span>RSS</span>
+        <span>JSON</span>
+        <span>PySide6</span>
+      </div>
+
+      <div class="detail-visual visual-blue">
+        <span class="visual-icon">⌖</span>
+      </div>
+    </section>
+
+    <section class="container detail-content">
+
+      			<!-- 01. 프로젝트 소개 -->
+			<div class="detail-block">
+			  <p class="eyebrow">01 — OVERVIEW</p>
+			  <h2>프로젝트 소개</h2>
+
+			  <p>
+			    <strong>MapNews</strong>는 지역별 뉴스를 지도 위에서 확인할 수
+			    있도록 만든 프로그램입니다. 뉴스 기사에 포함된 지역 정보를
+			    활용하여 기사와 장소를 연결하고, 기사 목록과 지도를
+			    한 화면에서 볼 수 있도록 만들었습니다.
+			  </p>
+
+			  <p>
+			    프로그램은 먼저 RSS를 통해 뉴스 기사를 수집합니다.
+			    그다음 기사의 유형과 관련 지역을 분석하고, 확인된 지역을
+			    지도 좌표와 연결합니다. 좌표가 연결된 기사는 지도에 표시되고,
+			    좌표가 없는 기사도 목록에서 확인할 수 있습니다.
+			  </p>
+
+			  <p>
+			    사용자는 기사 목록이나 지도에 표시된 마커를 선택해서
+			    자세한 내용을 볼 수 있습니다. 또한 키워드와 지역,
+			    카테고리로 뉴스를 검색하거나 필터링할 수 있고,
+			    원문 링크가 있는 기사는 브라우저에서 열어 볼 수 있습니다.
+			  </p>
+
+			  <p>
+			    이 프로젝트는 창의적공학설계 01분반 5조에서 진행한
+			    팀 프로젝트입니다. 첫 발표 이후 지도 기반 뉴스 탐색으로
+			    방향을 바꾸었고, 뉴스 수집, 기사 분석, 지도, 화면을
+			    각각 나누어 개발한 뒤 하나의 프로그램으로 합쳤습니다.
+			  </p>
+
+			  <p>
+			    중간발표에서는 시연용 기사 20건을 사용했지만,
+			    이후 실제 뉴스 데이터를 수집하고 프로그램에 연결했습니다.
+			    최종 발표 자료 기준으로는 기사 339건이 저장되었고,
+			    그중 51건에 지역 좌표가 연결되었습니다.
+			  </p>
+			</div>
+
+      <!-- 02. 주요 작업 -->
+      <div class="detail-block">
+        <p class="eyebrow">02 — PROCESS</p>
+        <h2>주요 작업</h2>
+
+        <p>
+          프로그램은 뉴스 수집부터 지도 표시까지 다음 순서로 동작합니다.
+        </p>
+
+        <ol>
+          <li>
+            <strong>RSS 수집</strong>
+            <ol>
+              <li>RSS에서 기사 제목, 링크, 내용 등의 정보를 가져옵니다.</li>
+              <li>수집한 기사 정보를 JSON 형식으로 정리합니다.</li>
+            </ol>
+          </li>
+
+          <li>
+            <strong>기사 분석</strong>
+            <ol>
+              <li>기사의 유형과 관련 지역을 분석합니다.</li>
+              <li>필요한 경우 선택적으로 AI 분석을 사용합니다.</li>
+            </ol>
+          </li>
+
+          <li>
+            <strong>좌표 연결</strong>
+            <ol>
+              <li>분석된 지역 정보와 지도 좌표를 연결합니다.</li>
+              <li>좌표가 확인된 기사를 지도에 표시합니다.</li>
+            </ol>
+          </li>
+
+          <li>
+            <strong>뉴스 확인</strong>
+            <ol>
+              <li>기사 목록이나 지도 마커를 선택해 상세 내용을 확인합니다.</li>
+              <li>키워드, 지역, 카테고리로 뉴스를 검색하거나 필터링합니다.</li>
+            </ol>
+          </li>
+        </ol>
+
+        <p class="detail-note">
+          좌표가 없는 기사도 기사 목록에는 남습니다.
+          지도에 표시되는 대표 좌표는 실제 사건의 정확한 주소와
+          다를 수 있습니다.
+        </p>
+      </div>
+
+      <!-- 03. 프로젝트 결과 -->
+      <div class="detail-block">
+        <p class="eyebrow">03 — RESULTS</p>
+        <h2>프로젝트 결과</h2>
+
+        <ul>
+          <li>시연용 가상 기사에서 실제 뉴스 데이터로 전환했습니다.</li>
+          <li>뉴스 수집, 기사 분석, 지도, 화면 기능을 통합했습니다.</li>
+          <li>발표 자료 기준으로 기사 339건을 저장했습니다.</li>
+          <li>그중 지역 좌표가 연결된 기사 51건을 확인했습니다.</li>
+          <li>좌표가 없는 기사도 목록에서 확인할 수 있도록 했습니다.</li>
+        </ul>
+
+        <p class="detail-note">
+          기사 수는 최종 발표 자료에 나온 결과이며,
+          이후 새로 수집한 데이터에 따라 달라질 수 있습니다.
+        </p>
+      </div>
+
+      <!-- 04. 팀원 역할 -->
+      <div class="detail-block">
+        <p class="eyebrow">04 — TEAM ROLES</p>
+        <h2>팀원별 역할</h2>
+
+        <ul>
+          <li>
+            <strong>김민건 — 수집:</strong>
+            RSS 기사 수집 및 원본 데이터 보관
+          </li>
+          <li>
+            <strong>류혁주 — 분석:</strong>
+            기사 분류, 지역 분석 및 선택적 AI 처리
+          </li>
+          <li>
+            <strong>조하민 — 지도:</strong>
+            지역 좌표 연결 및 지도 시각화
+          </li>
+          <li>
+            <strong>이건영 — 화면:</strong>
+            PySide6 화면, 검색 및 기사 상세 구현
+          </li>
+        </ul>
+      </div>
+
+      <!-- 05. 사용 기술 -->
+      <div class="detail-block">
+        <p class="eyebrow">05 — TECHNOLOGY</p>
+        <h2>사용 기술</h2>
+
+        <div class="tags">
+          <span>Python</span>
+          <span>RSS</span>
+          <span>XML</span>
+          <span>JSON</span>
+          <span>PySide6</span>
+          <span>GitHub</span>
+        </div>
+      </div>
+
+      <!-- 06. 느낀 점 -->
+      <div class="detail-block">
+        <p class="eyebrow">06 — WHAT I FELT</p>
+        <h2>느낀 점</h2>
+
+        <p>
+          첫 발표를 마치고 중간 회의 때 저희는 지도 뉴스로 방향을
+          틀었습니다. 그 후 코드를 짤 때 무엇을 어떻게 해야 할지
+          막막했습니다. 첫 팀 프로젝트인 게임 허브는 전체적인 틀이
+          주어져 있었습니다. 게임 허브의 중심이 될 코드와 그 가지까지의
+          틀이 있었습니다. 하지만 이번 프로젝트에서는 틀이 없었습니다.
+          그래서 일단 제가 할 수 있는 것부터 시작했습니다.
+        </p>
+
+        <p>
+          제 역할은 뉴스 수집이었습니다. 뉴스를 어떻게 찾아야 할지
+          고민했습니다. 뉴스를 최신순으로 하나씩 찾아야 할지,
+          혹은 뉴스사 하나를 선택해서 찾아야 할지 여러 가지를
+          생각했습니다. 그러다 뉴스사 중 RSS를 제공하는 곳이 있다는
+          것을 알게 되었고, 이를 활용하기로 했습니다. 여러 뉴스사의
+          RSS를 둘러보고 정리가 잘 되어 있는 곳을 찾아 선정했습니다.
+        </p>
+
+        <p>
+          그 후 코드를 짜고 GitHub에 올리고 병합하는 등의 작업을
+          했습니다. 작업 과정에서 막히는 부분이 상당수 있었지만,
+          이전 게임 허브 자료를 찾아보기도 하고 인터넷에 검색하거나
+          다른 팀원에게 물어가며 진행했습니다. 그렇게 모든 코드가
+          병합되고 코드들을 이어주는 허브까지 완성되었습니다.
+        </p>
+
+        <p>
+          고민하고 찾아보는 과정에서 많은 것을 알게 된 것 같습니다.
+          게임 허브와는 달리 백지부터 하나하나 쌓여 올라가는 모습을
+          보니 저와 팀원들이 이 정도까지 해냈다는 느낌을 받았습니다.
+          이번에 백지부터 시작한 것이 큰 경험이 된 것 같습니다.
+        </p>
+      </div>
+
+      <!-- 07. 실행 방법 -->
+      <div class="detail-block">
+        <p class="eyebrow">07 — HOW TO RUN</p>
+        <h2>실행 방법</h2>
+
+        <p>
+          발표 자료를 기준으로 정리한 실행 방법입니다.
+          자세한 내용은 프로젝트의 <code>README.md</code> 파일을
+          열어 확인할 수 있습니다. 명령어는 터미널에 한 줄씩 입력합니다.
+        </p>
+
+        <h3>Windows PowerShell</h3>
+
+        <ol>
+          <li>
+            <strong>Python과 Git 설치 및 버전 확인</strong>
+
+            <p>
+              Python 3.11 또는 3.12와 Git을 설치한 뒤
+              PowerShell에서 버전을 확인합니다.
+            </p>
+
+            <pre><code>py -3.12 --version
+git --version</code></pre>
+
+            <p>
+              Python 3.11을 사용한다면 아래 명령의
+              <code>-3.12</code>를 <code>-3.11</code>로 변경합니다.
+            </p>
+          </li>
+
+          <li>
+            <strong>프로젝트 다운로드 및 폴더 이동</strong>
+
+            <pre><code>git clone https://github.com/pachir1su/MapNews.git
+cd MapNews</code></pre>
+
+            <p>
+              Git을 사용하지 않는다면 GitHub 저장소에서
+              <strong>Code → Download ZIP</strong>을 선택하고 압축을 풉니다.
+              이후 <code>run_pipeline.py</code>가 있는 폴더에서
+              PowerShell을 열면 됩니다.
+            </p>
+          </li>
+
+          <li>
+            <strong>가상환경 생성</strong>
+
+            <pre><code>py -3.12 -m venv .venv</code></pre>
+
+            <p>
+              프로젝트 전용 Python 환경을 만듭니다.
+              아래 명령은 가상환경의 Python을 직접 사용하므로
+              별도로 활성화하지 않아도 됩니다.
+            </p>
+          </li>
+
+          <li>
+            <strong>필요한 라이브러리 설치</strong>
+
+            <pre><code>.\.venv\Scripts\python.exe -m pip install -r requirements-integration.txt</code></pre>
+          </li>
+
+          <li>
+            <strong>새 기사를 수집하고 프로그램 실행</strong>
+
+            <pre><code>.\.venv\Scripts\python.exe run_pipeline.py --gui</code></pre>
+
+            <p>
+              RSS 수집, 지역·분류 분석, 기존 좌표 캐시 적용을 거쳐
+              프로그램 화면이 실행됩니다.
+            </p>
+          </li>
+        </ol>
+
+        <p class="detail-note">
+          가상환경 생성과 라이브러리 설치는 최초 준비 시 수행합니다.
+          다시 실행할 때는 프로젝트 폴더에서 마지막 실행 명령을
+          입력하면 됩니다. 발표 자료에 따르면 기본 실행에는
+          Gemini API 키가 필요하지 않습니다.
+        </p>
+
+        <h3>Windows: 저장된 기사로 오프라인 지도 실행</h3>
+
+        <p>
+          RSS 수집을 건너뛰고 저장된 기사와 오프라인 지도를
+          사용하려면 다음 명령을 입력합니다.
+        </p>
+
+        <pre><code>.\.venv\Scripts\python.exe run_pipeline.py --skip-fetch --gui --offline-map</code></pre>
+
+        <p>
+          이 방식은 저장된 기사 파일인 <code>news_results.json</code>을
+          사용하므로, 해당 파일이 준비되어 있어야 합니다.
+        </p>
+
+        <h3>Windows: 가상 기사로 화면 시연</h3>
+
+        <pre><code>.\.venv\Scripts\python.exe -m frontend</code></pre>
+
+        <p>
+          가상 기사 20건으로 화면을 시연하는 방식이며,
+          가상 기사에는 원문 링크가 없습니다.
+        </p>
+
+        <h3>Linux에서 실행하기</h3>
+
+        <p>
+          Python 3.11 또는 3.12, Git, 가상환경 기능과
+          Qt를 실행할 수 있는 그래픽 데스크톱 환경이 필요합니다.
+        </p>
+
+        <ol>
+          <li>
+            <strong>버전 확인</strong>
+
+            <pre><code>python3 --version
+git --version</code></pre>
+          </li>
+
+          <li>
+            <strong>프로젝트 다운로드 및 폴더 이동</strong>
+
+            <pre><code>git clone https://github.com/pachir1su/MapNews.git
+cd MapNews</code></pre>
+          </li>
+
+          <li>
+            <strong>가상환경 생성 및 라이브러리 설치</strong>
+
+            <pre><code>python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements-integration.txt</code></pre>
+          </li>
+
+          <li>
+            <strong>프로그램 실행</strong>
+
+            <pre><code>.venv/bin/python run_pipeline.py --gui</code></pre>
+          </li>
+        </ol>
+
+        <p>
+          Linux에서 저장된 기사와 오프라인 지도를 사용하려면
+          다음 명령을 입력합니다.
+        </p>
+
+        <pre><code>.venv/bin/python run_pipeline.py --skip-fetch --gui --offline-map</code></pre>
+
+        <h3>실행 전 확인 사항</h3>
+
+        <ul>
+          <li>
+            최초 라이브러리 설치, 새 RSS 수집, 온라인 지도에는
+            인터넷 연결이 필요합니다.
+          </li>
+          <li>
+            실행 명령은 <code>run_pipeline.py</code>가 있는
+            프로젝트 폴더에서 입력합니다.
+          </li>
+          <li>
+            Gemini AI 분석과 새로운 좌표 조회는 별도 선택 기능입니다.
+          </li>
+          <li>
+            Gemini AI 분석에는 API 키와 인터넷이 필요하며,
+            사용량 제한이나 비용이 발생할 수 있습니다.
+          </li>
+          <li>
+            명령이나 파일 구성이 변경되었을 수 있으므로
+            실행이 되지 않으면 저장소의 최신 <code>README.md</code>를 확인합니다.
+          </li>
+        </ul>
+      </div>
+
+			<!-- 08. 중요하다고 생각하는 부분 -->
+			<div class="detail-block">
+			  <p class="eyebrow">08 — WHAT I THINK</p>
+			  <h2>중요하다고 생각하는 부분</h2>
+
+			  <p>
+			    저는 제가 맡은 뉴스 수집 코드 중에서
+			    <code>parse_rss(data)</code> 부분이 가장 중요하다고 생각합니다.
+			    왜냐하면 인터넷에서 받아온 RSS 원본을 프로그램이 사용할 수 있는
+			    기사 목록으로 바꿔 주기 때문입니다.
+			  </p>
+
+			  <p>
+			    RSS에서 받아온 데이터는 XML 형식으로 되어 있습니다.
+			    그 안에는 기사의 제목과 링크, 내용, 날짜 등이 들어 있습니다.
+			    <code>parse_rss()</code>는 이 데이터에서 기사 하나하나를 찾아
+			    필요한 정보를 꺼내고, 파이썬에서 사용하기 편한 형태로 정리해 줍니다.
+			  </p>
+
+			  <p>
+			    예를 들어 기사 제목은 어떤 뉴스인지 보여 주는 데 사용되고,
+			    링크는 원문을 열거나 같은 기사인지 확인하는 데 사용됩니다.
+			    그리고 기사 내용은 이후에 어떤 지역과 관련된 뉴스인지 분석하는 데
+			    사용됩니다. RSS에서 제공하는 내용이 요약이라면 요약을 가져오게 됩니다.
+			  </p>
+
+			  <p>
+			    또 이 부분에서는 제목과 링크가 모두 있는 기사만 목록에 넣습니다.
+			    기사 내용에 HTML 태그가 들어 있다면
+			    <code>clean_html_text()</code>를 통해 태그를 정리하기도 합니다.
+			    이렇게 해야 다음 코드에서 기사 정보를 좀 더 편하게 사용할 수 있습니다.
+			  </p>
+
+			  <p>
+			    저희 프로젝트는 뉴스를 수집한 뒤에 지역을 분석하고
+			    그 지역을 지도에 표시하는 방식입니다. 그런데 처음에 기사 정보를
+			    제대로 가져오지 못한다면 그다음에 지역을 분석하거나 지도에 표시하는
+			    과정에도 문제가 생길 수 있습니다. 그래서 저는
+			    <code>parse_rss()</code>가 제가 만든 뉴스 수집 코드와
+			    다른 팀원분들이 만든 기능을 이어주는 중요한 부분이라고 생각했습니다.
+			  </p>
+
+			  <p>
+			    이번 프로젝트를 하면서 뉴스를 가져오는 것만이 끝이 아니라,
+			    가져온 정보를 다른 코드에서도 사용할 수 있도록 정리하는 것도
+			    중요하다는 생각이 들었습니다. 제가 만든 결과를 다른 팀원분들이
+			    이어서 사용하기 때문에 데이터 형식과 필요한 정보를 맞추는 것도
+			    중요하다는 것을 알게 된 것 같습니다.
+			  </p>
+			</div>
+
+      <!-- 하단 이동 버튼 -->
+      <div class="detail-actions">
+        <a class="button button-primary" href="index.html#projects">
+          프로젝트 목록으로 돌아가기 <span>↗</span>
+        </a>
+
+        <a class="button button-ghost" href="index.html">
+          홈으로
+        </a>
+      </div>
+
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a class="brand" href="index.html">
+        PORTFOLIO<span>.</span>
+      </a>
+
+      <p>
+        © <span id="year"></span> Developer Portfolio. Built with curiosity.
+      </p>
+
+      <a href="#" class="back-top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
